@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#1f2128;
+    color:white;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    min-height:100vh;
+}
+
+.sidebar{
+    background:#2b2f36;
+    padding:20px;
+}
+
+.logo{
+    margin-bottom:25px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    padding:12px;
+    margin-bottom:8px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.menu li:hover{
+    background:#3a4049;
+}
+
+.active{
+    background:#4a5568;
+}
+
+.main{
+    padding:20px;
+}
+
+.navbar{
+    background:#2b2f36;
+    padding:15px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.nav-right{
+    display:flex;
+    gap:15px;
+}
+
+h1{
+    margin:20px 0;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.card{
+    padding:20px;
+    border-radius:10px;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.blue{
+    background:#2196f3;
+}
+
+.green{
+    background:#2ecc71;
+}
+
+.orange{
+    background:#f39c12;
+}
+
+.red{
+    background:#e74c3c;
+}
+
+.content{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.graph,.map{
+    background:#2b2f36;
+    padding:20px;
+    border-radius:10px;
+}
+
+.box-title{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.chart{
+    height:350px;
+    background:#222831;
+    border-radius:10px;
+    padding:10px;
+}
+
+.world-map{
+    background:#2196f3;
+    height:250px;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:100px;
+}
+
+.stats{
+    margin-top:15px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.stats div{
+    background:#3b4252;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+}
+
+@media(max-width:1000px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .content{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+    <div class="logo">
+        <h2>AdminLTE 4</h2>
+    </div>
+
+    <ul class="menu">
+        <li class="active">Dashboard</li>
+        <li>Dashboard v1</li>
+        <li>Dashboard v2</li>
+        <li>Dashboard v3</li>
+        <li>Theme Generate</li>
+        <li>Widgets</li>
+        <li>Forms</li>
+        <li>Tables</li>
+        <li>Pages</li>
+        <li>Auth</li>
+    </ul>
+</aside>
+
+<main class="main">
+
+    <nav class="navbar">
+        <div>☰</div>
+
+        <div class="nav-right">
+            <span>🔍</span>
+            <span>🔔</span>
+            <span>🌙</span>
+            <span>👤</span>
+        </div>
+    </nav>
+
+    <h1>Dashboard</h1>
+
+    <section class="cards">
+
+        <div class="card blue">
+            <h2>150</h2>
+            <p>New Orders</p>
+        </div>
+
+        <div class="card green">
+            <h2>53%</h2>
+            <p>Bounce Rate</p>
+        </div>
+
+        <div class="card orange">
+            <h2>44</h2>
+            <p>User Registrations</p>
+        </div>
+
+        <div class="card red">
+            <h2>65</h2>
+            <p>Unique Visitors</p>
+        </div>
+
+    </section>
+
+    <section class="content">
+
+        <div class="graph">
+            <div class="box-title">Sales Value</div>
+
+            <div class="chart">
+                <svg width="100%" height="100%" viewBox="0 0 600 350">
+
+                    <line x1="50" y1="20" x2="50" y2="300" stroke="#666"/>
+                    <line x1="50" y1="300" x2="580" y2="300" stroke="#666"/>
+
+                    <polyline
+                        fill="none"
+                        stroke="#2ecc71"
+                        stroke-width="4"
+                        points="50,220 120,200 190,150 260,120 330,140 400,100 470,80 540,50"/>
+
+                    <polyline
+                        fill="none"
+                        stroke="#3498db"
+                        stroke-width="4"
+                        points="50,260 120,240 190,220 260,250 330,180 400,160 470,120 540,90"/>
+
+                    <circle cx="50" cy="220" r="5" fill="#2ecc71"/>
+                    <circle cx="120" cy="200" r="5" fill="#2ecc71"/>
+                    <circle cx="190" cy="150" r="5" fill="#2ecc71"/>
+                    <circle cx="260" cy="120" r="5" fill="#2ecc71"/>
+                    <circle cx="330" cy="140" r="5" fill="#2ecc71"/>
+                    <circle cx="400" cy="100" r="5" fill="#2ecc71"/>
+                    <circle cx="470" cy="80" r="5" fill="#2ecc71"/>
+                    <circle cx="540" cy="50" r="5" fill="#2ecc71"/>
+
+                    <circle cx="50" cy="260" r="5" fill="#3498db"/>
+                    <circle cx="120" cy="240" r="5" fill="#3498db"/>
+                    <circle cx="190" cy="220" r="5" fill="#3498db"/>
+                    <circle cx="260" cy="250" r="5" fill="#3498db"/>
+                    <circle cx="330" cy="180" r="5" fill="#3498db"/>
+                    <circle cx="400" cy="160" r="5" fill="#3498db"/>
+                    <circle cx="470" cy="120" r="5" fill="#3498db"/>
+                    <circle cx="540" cy="90" r="5" fill="#3498db"/>
+
+                </svg>
+            </div>
+        </div>
+
+        <div class="map">
+            <div class="box-title">Sales Value</div>
+
+            <div class="world-map">🌍</div>
+
+            <div class="stats">
+                <div><h4>Visitors</h4></div>
+                <div><h4>Online</h4></div>
+                <div><h4>Sales</h4></div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+</body>
+</html>
